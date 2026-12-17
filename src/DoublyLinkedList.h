@@ -1,10 +1,8 @@
 #ifndef DOUBLY_LINKED_LIST_H
 #define DOUBLY_LINKED_LIST_H
 
-#include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include <string>
 
 template <typename T>
 struct Node {
@@ -12,7 +10,7 @@ struct Node {
     Node<T>* prev;
     Node<T>* next;
 
-    explicit Node(const T& value) : data(value), prev(NULL), next(NULL) {}
+    explicit Node(const T& value) : data(value), prev(nullptr), next(nullptr) {}
 };
 
 template <typename T>
@@ -22,13 +20,13 @@ private:
     Node<T>* tail;
     int count;
 
-    // Prevent shallow copying
-    DoublyLinkedList(const DoublyLinkedList&);
-    DoublyLinkedList& operator=(const DoublyLinkedList&);
+    // Vô hiệu hóa copy constructor và toán tử gán để tránh lỗi shallow copy (trùng vùng nhớ)
+    DoublyLinkedList(const DoublyLinkedList&) = delete;
+    DoublyLinkedList& operator=(const DoublyLinkedList&) = delete;
 
-    // Recursive helper signatures (to be implemented in Week 2)
-    Node<T>* insertAtRecHelper(Node<T>* curr, int pos, const T& value);
-    Node<T>* deleteAtRecHelper(Node<T>* curr, int pos);
+    // Các hàm hỗ trợ đệ quy (chỉ dùng nội bộ trong class)
+    Node<T>* insertAtRecHelper(Node<T>* curr, int index, const T& value);
+    Node<T>* deleteAtRecHelper(Node<T>* curr, int index);
     Node<T>* reverseRecHelper(Node<T>* curr);
     void displayForwardRecHelper(Node<T>* curr) const;
     void displayBackwardRecHelper(Node<T>* curr) const;
@@ -37,31 +35,34 @@ public:
     DoublyLinkedList();
     ~DoublyLinkedList();
 
-    // Capacity & Inspection
-    int size() const;
-    bool isEmpty() const;
+    // Các hàm tiện ích
     void clear();
+    bool isEmpty() const;
+    int size() const;
+    Node<T>* getHead() const;
+    Node<T>* getTail() const;
 
-    // Iterative Operations (Production Variant)
+    // Các thao tác bằng vòng lặp (Iterative)
     void insertHead(const T& value);
     void insertTail(const T& value);
-    void insertAt(int pos, const T& value);
+    void insertAt(int index, const T& value);
 
     void deleteHead();
     void deleteTail();
-    void deleteAt(int pos);
+    void deleteAt(int index);
 
-    int search(const T& value) const;
+    int search(const T& value) const; // Trả về vị trí (tính từ 0), hoặc -1 nếu không tìm thấy
     void reverse();
+
     void displayForward() const;
     void displayBackward() const;
 
-    // Recursive Operations (Comparative Variant)
-    void insertAtRecursive(int pos, const T& value);
-    void deleteAtRecursive(int pos);
+    // Các thao tác bằng đệ quy (Recursive)
+    void insertAtRecursive(int index, const T& value);
+    void deleteAtRecursive(int index);
     void reverseRecursive();
     void displayForwardRecursive() const;
     void displayBackwardRecursive() const;
 };
 
-#endif // DOUBLY_LINKED_LIST_H
+#endif
