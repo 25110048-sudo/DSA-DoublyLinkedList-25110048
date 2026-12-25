@@ -1,0 +1,32 @@
+=== RUNNING 24 UNIT TEST CASES ===
+[PASS] T01: Empty list initial invariants
+[PASS] T02: Search on empty list returns -1
+[PASS] T03: deleteHead on empty list throws underflow_error
+[PASS] T04: deleteTail on empty list throws underflow_error
+[PASS] T05: deleteAt on empty list throws out_of_range
+[PASS] T06: deleteAtRecursive on empty list throws out_of_range
+[PASS] T07: Reverse (iter/rec) on empty list
+[PASS] T08: insertHead on empty list creates single node
+[PASS] T09: insertTail on empty list creates single node
+[PASS] T10: deleteHead removes sole node
+[PASS] T11: deleteTail removes sole node
+[PASS] T12: Reverse (iter/rec) on single-node list
+[PASS] T13: Multiple insertHead preserve reverse order
+[PASS] T14: Multiple insertTail preserve insertion order
+[PASS] T15: insertAt at head, middle, and tail
+[PASS] T16: insertAt out-of-range throws out_of_range
+[PASS] T17: deleteAt at middle, tail, and head
+[PASS] T18: deleteAt out-of-range throws out_of_range
+[PASS] T19: search head, middle, tail, duplicate, and missing
+[PASS] T20: Iterative reverse and double-reverse restore
+[PASS] T21: insertAtRecursive positions and out-of-range check
+[PASS] T22: deleteAtRecursive to empty and out-of-range check
+[PASS] T23: reverseRecursive on odd and even length lists
+[PASS] T24: clear resets list cleanly and supports reuse
+=> 24/24 UNIT TESTS PASSED!
+
+=== RUNNING RANDOMIZED STRESS TEST ===
+Fixed seed: 25110048 | Total operations: 1000
+[PASS] Stress test completed with 0 invariant violations!
+  Insert ops: 408 | Delete ops: 374 | Search ops: 90 | Reverse ops: 111
+  Recursive ops executed: 261 | Final size: 34 | Max size reached: 45

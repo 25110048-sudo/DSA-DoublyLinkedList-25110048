@@ -1,0 +1,67 @@
+=== MUSIC PLAYLIST MANAGER DEMO ===
+
+[Step 1] Empty playlist checks
+Now Playing: [Empty Playlist]
+playNext() on empty: Blocked
+removeSongById(99) on empty: Not Found
+
+[Step 2] Add 4 songs to playlist
+--- Playlist (4 songs) ---
+ >>> 0. [#1] Blinding Lights - The Weeknd (3:20)
+     1. [#2] Shape of You - Ed Sheeran (3:53)
+     2. [#3] Counting Stars - OneRepublic (4:17)
+     3. [#4] Viva La Vida - Coldplay (4:02)
+Total Duration: 15:32
+Now Playing: [#1] Blinding Lights - The Weeknd (3:20)
+
+[Step 3] Navigation: prev at head -> next -> next -> prev
+playPrevious() at head: Already at start
+Now Playing: [#2] Shape of You - Ed Sheeran (3:53)
+Now Playing: [#3] Counting Stars - OneRepublic (4:17)
+Now Playing: [#2] Shape of You - Ed Sheeran (3:53)
+
+[Step 4] addSongUpNext() after current & addSongAtTop()
+--- Playlist (6 songs) ---
+     0. [#6] Intro - The xx (2:07)
+     1. [#1] Blinding Lights - The Weeknd (3:20)
+ >>> 2. [#2] Shape of You - Ed Sheeran (3:53)
+     3. [#5] Believer - Imagine Dragons (3:24)
+     4. [#3] Counting Stars - OneRepublic (4:17)
+     5. [#4] Viva La Vida - Coldplay (4:02)
+Total Duration: 21:03
+
+[Step 5] Search songs by ID
+Index of song #3: 4
+Index of song #999: -1
+
+[Step 6] Remove currently playing song (#2)
+Now Playing: [#5] Believer - Imagine Dragons (3:24)
+--- Playlist (5 songs) ---
+     0. [#6] Intro - The xx (2:07)
+     1. [#1] Blinding Lights - The Weeknd (3:20)
+ >>> 2. [#5] Believer - Imagine Dragons (3:24)
+     3. [#3] Counting Stars - OneRepublic (4:17)
+     4. [#4] Viva La Vida - Coldplay (4:02)
+Total Duration: 17:10
+
+[Step 7] Reverse playlist (current song remains anchored)
+Now Playing: [#5] Believer - Imagine Dragons (3:24)
+--- Playlist (5 songs) ---
+     0. [#4] Viva La Vida - Coldplay (4:02)
+     1. [#3] Counting Stars - OneRepublic (4:17)
+ >>> 2. [#5] Believer - Imagine Dragons (3:24)
+     3. [#1] Blinding Lights - The Weeknd (3:20)
+     4. [#6] Intro - The xx (2:07)
+Total Duration: 17:10
+Backward [size=5]: NULL <-> [#6] Intro - The xx (2:07) <-> [#1] Blinding Lights - The Weeknd (3:20) <-> [#5] Believer - Imagine Dragons (3:24) <-> [#3] Counting Stars - OneRepublic (4:17) <-> [#4] Viva La Vida - Coldplay (4:02) <-> NULL
+
+[Step 8] Remove #1, #4, then clearPlaylist()
+--- Playlist (3 songs) ---
+     0. [#3] Counting Stars - OneRepublic (4:17)
+ >>> 1. [#5] Believer - Imagine Dragons (3:24)
+     2. [#6] Intro - The xx (2:07)
+Total Duration: 9:48
+Now Playing: [Empty Playlist]
+Total songs after clear: 0
+
+[DONE] Music Playlist Manager demo completed!
