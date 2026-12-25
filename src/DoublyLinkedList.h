@@ -4,6 +4,7 @@
 #include <iostream>
 #include <stdexcept>
 
+
 template <typename T>
 struct Node {
     T data;

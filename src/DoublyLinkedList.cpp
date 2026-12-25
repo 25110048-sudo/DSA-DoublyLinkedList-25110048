@@ -1,4 +1,6 @@
 #include "DoublyLinkedList.h"
+#include "Song.h"
+
 
 template <typename T>
 DoublyLinkedList<T>::DoublyLinkedList() : head(nullptr), tail(nullptr), count(0) {}
@@ -331,3 +333,4 @@ void DoublyLinkedList<T>::displayBackwardRecursive() const {
 
 // Khởi tạo tường minh template cho kiểu int
 template class DoublyLinkedList<int>;
+template class DoublyLinkedList<Song>;
