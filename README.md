@@ -1,18 +1,19 @@
-# Operations on a Doubly Linked List
+# Operations on a Doubly Linked List (DASA240179E_01FIE)
 
-- Course: Data Structures and Algorithms (DASA240179E_01FIE)
+- Student: Tran Huy Nhat (25110048)
 - Advisor: Huynh Xuan Phung
-- Student ID: 25110048
-- Language & Compiler: C++ (MinGW g++ on Windows / Visual Studio Code)
-- Primary Reference: Donald E. Knuth, The Art of Computer Programming (TAOCP), Vol. 1, Section 2.1 - Linked Lists.
 
 ## Repository Structure
-- docs/week1_research_and_design.md: Theoretical notes from TAOCP Sec 2.1 and design rationale.
-- docs/architecture_diagram.md: ASCII memory layout and pointer manipulation diagrams.
-- src/DoublyLinkedList.h: Template class declarations for Node<T> and DoublyLinkedList<T>.
-- src/DoublyLinkedList.cpp: Core skeleton implementation (constructor, destructor, basic insertion & traversal).
-- src/main.cpp: Week 1 smoke test verifying memory allocation and pointer links.
+- `docs/` - Theoretical research notes (TAOCP Vol. 1, Sec. 2.1) and pointer diagrams
+- `src/` - Template Doubly Linked List implementation (`DoublyLinkedList.h`, `DoublyLinkedList.cpp`) and unit test driver (`main.cpp`)
+- `evidence/` - Saved runtime test outputs
 
-## Build & Run Instructions
-g++ -Wall -Wextra src/main.cpp src/DoublyLinkedList.cpp -o dll_week1
-./dll_week1
+## Current Features (Week 2)
+- Iterative operations: `insertHead`, `insertTail`, `insertAt`, `deleteHead`, `deleteTail`, `deleteAt`, `search`, `reverse`, `displayForward`, `displayBackward`
+- Recursive operations: `insertAtRecursive`, `deleteAtRecursive`, `reverseRecursive`, `displayForwardRecursive`, `displayBackwardRecursive`
+- Exception handling (`std::out_of_range`, `std::underflow_error`) and 18 assertion-based edge-case tests
+
+## Build & Run (MinGW GCC 4.9.2 / C++11)
+```bash
+g++ -std=c++11 -Wall -Wextra src/main.cpp src/DoublyLinkedList.cpp -o dll_week2
+./dll_week2
