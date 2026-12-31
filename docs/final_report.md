@@ -83,7 +83,7 @@ For production code and large lists, **iterative implementations are strongly pr
 4. **`template class DoublyLinkedList<Song>;`:** Explicit instantiation forces the compiler to generate member definitions for `Song` in `DoublyLinkedList.cpp` so the linker resolves calls from `MusicPlaylist.cpp` without moving the entire implementation into the header.
 
 ## 8. Consolidated AI Usage Log (Weeks 1–4)
-- **Tools Used:** `Gemini (Web)` (and `ChatGPT (GPT-6)` as logged by the course system during Week 3 for report structure, planning, and test scenarios — confirm and adjust strictly to actual sessions used).
+- **Tools Used:** `Gemini (Web)` and `ChatGPT (GPT-6)` as logged by the course system during Week 3 for report structure, planning, and test scenarios.
 - **AI Assistance Provided:**
   - Weeks 1–2: Study outline support, reference template design, and Git workflow guidance.
   - Week 3: Reference code drafts for `tests/test_dll.cpp`, `Song.h`, `MusicPlaylist.h/.cpp`, and `playlist_demo.cpp`; explicit template instantiation (`DoublyLinkedList<Song>`) and `-Isrc` flags; folder-path/Git troubleshooting; report wording and planning structure (ChatGPT/Gemini).
